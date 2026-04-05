@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>ADScout v3 FINAL</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;padding:40px;}
+input{padding:10px;width:300px;}
+button{padding:10px 20px;}
+pre{background:#fff;padding:20px;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<h2>ADScout v3 (최종본)</h2>
+
+<input id="url" placeholder="https://example.com">
+<button onclick="startAnalyze()">분석</button>
+
+<pre id="result"></pre>
+
+<script>
+
+async function callClaudeAPI(url){
+  const res = await fetch("/api/analyze",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ url })
+  });
+
+  if(!res.ok){
+    throw new Error("API 오류");
+  }
+
+  return await res.json();
+}
+
+async function startAnalyze(){
+  const url = document.getElementById("url").value;
+
+  if(!url){
+    alert("URL 입력");
+    return;
+  }
+
+  try{
+    const data = await callClaudeAPI(url);
+    document.getElementById("result").textContent =
+      JSON.stringify(data,null,2);
+  }catch(e){
+    alert("에러 발생");
+    console.error(e);
+  }
+}
+
+</script>
+
+</body>
+</html>
